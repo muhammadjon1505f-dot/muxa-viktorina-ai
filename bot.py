@@ -445,6 +445,16 @@ def start_health_server() -> None:
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
+            if self.path.startswith("/emaktab"):
+                html_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "webapp.html")
+                if os.path.exists(html_path):
+                    with open(html_path, "rb") as f:
+                        body = f.read()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/html; charset=utf-8")
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
             self.send_response(200)
             self.end_headers()
             self.wfile.write(b"OK")
