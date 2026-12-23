@@ -1,0 +1,19 @@
+services:
+  - type: worker
+    name: muxa-viktorina-ai
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 -u monitor.py & python3 -u bot.py
+    envVars:
+      - key: QUIZ_BOT_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TG_API_ID
+        sync: false
+      - key: TG_API_HASH
+        sync: false
+      - key: TG_SESSION
+        value: /opt/render/project/src/acc_998902209650
+      - key: MONITOR_CHANNEL
+        value: fartifbqishkitatil

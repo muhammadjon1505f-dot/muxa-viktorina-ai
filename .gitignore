@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.log
+*.session
+*.session-journal
+notify_chat_id.txt
+.env
